@@ -14,7 +14,13 @@ npm install     # first time only
 npm run dev     # then open http://localhost:4321
 ```
 
-`npm run build` makes the final site in `dist/`, ready for Vercel or Netlify.
+`npm run build` makes the final site in `dist/`.
+
+## Deploying
+
+The site is hosted on Vercel at https://brandon-best-ca.vercel.app. Every
+push to `main` on GitHub deploys it automatically; pushes to other branches
+get their own preview link.
 
 ## Where things live
 
