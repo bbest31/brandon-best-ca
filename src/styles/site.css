@@ -7,9 +7,9 @@
   --bg: #0d0d0e;
   --glass: rgba(15, 15, 17, 0.8);
   --line: rgba(243, 239, 232, 0.16);
-  --display: 'Archivo', 'Arial Narrow', 'Helvetica Neue', sans-serif;
-  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease-pop: cubic-bezier(0.2, 0.9, 0.25, 1.12);
   color-scheme: dark;
 }
@@ -153,9 +153,8 @@ button {
   margin: 0;
   text-align: center;
   font-family: var(--display);
-  font-weight: 800;
-  font-stretch: 70%;
-  font-size: clamp(3.5rem, min(11vw, 18dvh), 11rem);
+  font-weight: 600;
+  font-size: clamp(2.55rem, min(8vw, 13.1dvh), 8rem);
   line-height: 0.82;
   letter-spacing: 0.012em;
   text-transform: uppercase;
@@ -585,8 +584,7 @@ body:has(dialog[open]) .intro.is-visible {
 .intro h2 {
   margin: 0 0 14px;
   font-family: var(--display);
-  font-weight: 800;
-  font-stretch: 78%;
+  font-weight: 600;
   font-size: clamp(1.9rem, min(3.1vw, 5.4dvh), 3.1rem);
   line-height: 1;
   text-wrap: balance;
@@ -638,8 +636,7 @@ body:has(dialog[open]) .intro.is-visible {
 .card h2 {
   margin: 0 0 12px;
   font-family: var(--display);
-  font-weight: 800;
-  font-stretch: 84%;
+  font-weight: 600;
   font-size: clamp(1.45rem, min(2.15vw, 3.8dvh), 2.1rem);
   line-height: 1.04;
   text-wrap: balance;
@@ -683,6 +680,7 @@ body:has(dialog[open]) .intro.is-visible {
   border-radius: 999px;
   border: 1px solid var(--line);
   font: 600 0.9rem/1 var(--sans);
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -773,8 +771,7 @@ body:has(dialog[open]) .intro.is-visible {
   background: none;
   cursor: pointer;
   font-family: var(--display);
-  font-weight: 800;
-  font-stretch: 72%;
+  font-weight: 600;
   font-size: 1.3rem;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -878,8 +875,7 @@ dialog.sheet::backdrop {
 .sheet-content h2 {
   margin: 0 56px 10px 0;
   font-family: var(--display);
-  font-weight: 800;
-  font-stretch: 84%;
+  font-weight: 600;
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   line-height: 1.05;
   text-wrap: balance;
@@ -887,8 +883,7 @@ dialog.sheet::backdrop {
 .sheet-content h3 {
   margin: 0 0 6px;
   font-family: var(--display);
-  font-weight: 700;
-  font-stretch: 88%;
+  font-weight: 600;
   font-size: 1.12rem;
   line-height: 1.2;
 }
@@ -974,7 +969,7 @@ dialog.sheet::backdrop {
     padding-top: max(16px, env(safe-area-inset-top));
   }
   .wordmark {
-    font-size: 1.1rem;
+    font-size: 0.82rem;
   }
   .corner-actions .btn {
     padding: 0.7em 0.95em;
@@ -982,7 +977,7 @@ dialog.sheet::backdrop {
   }
   .cover-title {
     top: 18.5%;
-    font-size: clamp(3.2rem, 15.5vw, 5rem);
+    font-size: clamp(2.1rem, 10.8vw, 3.65rem);
   }
   #story-dialog,
   #story-dialog[data-dock='left'] {
