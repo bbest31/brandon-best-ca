@@ -102,15 +102,15 @@ export type Beat = {
 export const cover = {
   hold: [0, 0.03] as [number, number],
   cam: { x: 0.5, y: 0.5, z: 1, ax: 0.5, ay: 0.5 } as Cam,
-  line: 'Product engineer in Toronto, building software and the companies around it.',
+  line: 'Serial builder doing product, design and engineering at early-stage startups.',
 };
 
 export const intro = {
   hold: [0.11, 0.165] as [number, number],
   cam: { x: 0.5, y: 0.5, z: 1, ax: 0.5, ay: 0.5 } as Cam,
-  headline: "Hi, I'm Brandon. I build products end to end.",
+  headline: "A startup generalist building products end to end.",
   summary:
-    'Product, design and engineering, mostly at early-stage startups. Each thing on this bench stands for a stop along the way. Tap anything that glows to hear its story.',
+    'Product, design and engineering, mostly at early-stage startups. Here is a look at my career so far.',
 };
 
 export const beats: Beat[] = [
@@ -121,10 +121,10 @@ export const beats: Beat[] = [
     lights: ['games'],
     side: 'right',
     story: 'start',
-    headline: 'It started with a game controller',
+    headline: 'Video games influenced my interest in technology',
     meta: ['Where it began'],
     summary:
-      'Hours of video games made me want to know how software actually gets built. Add an early entrepreneurial streak, and startups were the obvious place to land.',
+      'I spent so much time playing video games that I eventually wanted to understand how they were built.',
   },
   {
     id: 'education',
@@ -148,7 +148,7 @@ export const beats: Beat[] = [
     headline: 'Shipping drone software at a pre-seed startup',
     meta: ['AirMatrix, Software Engineer & Product Manager', 'Aug 2020 to Apr 2022'],
     summary:
-      'I led a team of five engineers and mentored more than ten interns while we built a web app for drone service providers to plan their operations.',
+      'Part of an early team building traffice management software for drone operators.',
   },
   {
     id: 'enpowered',
@@ -157,10 +157,10 @@ export const beats: Beat[] = [
     lights: ['solar'],
     side: 'right',
     story: 'work2',
-    headline: 'Making commercial solar easier to finance',
+    headline: 'Making C&I clean energy projects easier to finance',
     meta: ['EnPowered, Product Manager', 'May 2022 to Sep 2024'],
     summary:
-      'I ran continuous discovery with solar contractors and financiers, then set the strategy to plug financing straight into the design platforms they already used.',
+      'Product manager for a platform to streamline access to financing for commercial solar projects. We built tools for service providers to build and provide financing options to their customers and had an AI-enabled commercial financing application.',
   },
   {
     id: 'acorn',
@@ -169,10 +169,10 @@ export const beats: Beat[] = [
     lights: ['microscope'],
     side: 'right',
     story: 'work3',
-    headline: 'Running product for 350+ partner clinics',
+    headline: 'Scaling a biotech startup',
     meta: ['Acorn Biolabs, Product Engineer', 'Sep 2024 to now'],
     summary:
-      'I own product, design and engineering end to end: the clinic platform, a patient app, the AWS infrastructure under them, and AI work from lab computer vision to RAG-powered chat.',
+      'I own product, design and engineering end to end: the clinic platform, internal lab operations portal, edge deployed computer vision model, and the AWS infrastructure under them.',
   },
   {
     id: 'projects',
@@ -192,7 +192,7 @@ export const finale = {
   hold: [0.82, 1] as [number, number],
   cam: { x: 0.9, y: 0.36, z: 1.55, ax: 0.7, ay: 0.5 } as Cam,
   lights: ['poster'] as HeroId[],
-  headline: "Based in Toronto. Let's build something.",
+  headline: "Scaling companies and tinkering around in Toronto.",
   summary:
-    "If you're working on an early-stage product or a hard technical problem, I'd like to hear about it.",
+    "There's never been a better time to be tinkering around with technology. I'm always curious to hear what other people are building..",
 };
