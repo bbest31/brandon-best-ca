@@ -18,9 +18,9 @@ npm run dev     # then open http://localhost:4321
 
 ## Deploying
 
-The site is hosted on Vercel at https://brandon-best-ca.vercel.app. Every
-push to `main` on GitHub deploys it automatically; pushes to other branches
-get their own preview link.
+The site is hosted on Vercel at https://www.brandonbest.ca (the bare
+`brandonbest.ca` redirects there). Every push to `main` on GitHub deploys it
+automatically; pushes to other branches get their own preview link.
 
 ## Where things live
 
