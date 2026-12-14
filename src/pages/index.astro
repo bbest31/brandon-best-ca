@@ -1,0 +1,238 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import { profile, stories, type StoryId } from '../data/content';
+import { beats, cover, finale, heroes, intro, lightBar, plates, type HeroId } from '../data/workshop';
+
+// Only render picture files that exist, so the page still works while art is being made.
+const publicDir = path.resolve('public');
+const exists = (src: string | null) => !!src && fs.existsSync(path.join(publicDir, src));
+
+const pct = (v: number) => `${(v * 100).toFixed(3)}%`;
+const boxStyle = ([x0, y0, x1, y1]: [number, number, number, number]) =>
+  `left:${pct(x0)};top:${pct(y0)};width:${pct(x1 - x0)};height:${pct(y1 - y0)}`;
+
+const heroList = (Object.entries(heroes) as [HeroId, (typeof heroes)[HeroId]][])
+  .filter(([, h]) => exists(h.src))
+  .map(([id, h]) => ({ id, ...h }));
+
+const storyTitle = (id: StoryId) => {
+  const e = stories[id];
+  return Array.isArray(e) ? 'Side projects' : e.title;
+};
+
+const glowOf = (id: HeroId) => heroes[id].glow;
+
+const experience: { story: StoryId; beat: string }[] = [
+  { story: 'work3', beat: 'acorn' },
+  { story: 'work2', beat: 'enpowered' },
+  { story: 'work1', beat: 'airmatrix' },
+  { story: 'education', beat: 'education' },
+  { story: 'curious', beat: 'projects' },
+];
+---
+
+<Base>
+  <Fragment slot="head">
+    {exists(plates.scene) && <link rel="preload" as="image" href={plates.scene} fetchpriority="high" />}
+  </Fragment>
+
+  <div id="stage-loader" class="stage-loader" aria-hidden="true"><span></span></div>
+
+  <header class="corner" id="corner" inert>
+    <button class="wordmark" type="button" data-goto="top" aria-label="Brandon Best, back to the start">
+      Brandon Best
+    </button>
+    <nav class="corner-actions" aria-label="Site">
+      <button class="btn btn-ghost" type="button" data-dialog="experience-dialog">Experience</button>
+      <button class="btn btn-solid" type="button" data-dialog="contact-dialog">Say hello</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stage" id="stage">
+      <div class="world" id="world">
+        <div class="layer" data-layer="scene">
+          {exists(plates.scene) && <img class="plate" src={plates.scene} alt="" draggable="false" data-boot />}
+          {
+            heroList
+              .filter((h) => !h.inPlate)
+              .map((h) => (
+                <div class="hero hero-base" data-hero={h.id} style={boxStyle(h.box)}>
+                  <img src={h.src} alt="" draggable="false" data-boot />
+                </div>
+              ))
+          }
+          <div class="fx-lightbar" style={boxStyle(lightBar)} aria-hidden="true"></div>
+          <div class="fx-dark" aria-hidden="true"></div>
+        </div>
+
+        <div class="layer layer-title" data-layer="title">
+          <h1 class="cover-title" id="cover-title">Brandon Best</h1>
+        </div>
+
+        {
+          exists(plates.near) && (
+            <div class="layer layer-dimmable" data-layer="near">
+              <img class="plate" src={plates.near!} alt="" draggable="false" data-boot />
+            </div>
+          )
+        }
+
+        <div class="veil" id="veil" aria-hidden="true"></div>
+
+        <div class="layer layer-lit" data-layer="scene" aria-hidden="true">
+          {
+            heroList.map((h) => (
+              <div
+                class="hero hero-lit"
+                data-hero={h.id}
+                data-motion={h.motion}
+                style={`${boxStyle(h.box)};--glow:${h.glow};--mask:url(${h.src})`}
+              >
+                <img src={h.src} alt="" draggable="false" />
+                <span class="hero-sheen" />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <svg class="leader" id="leader" aria-hidden="true">
+        <path id="leader-path" pathLength="1"></path>
+        <circle id="leader-dot" r="5"></circle>
+      </svg>
+
+      <div class="hotspots" id="hotspots">
+        {
+          heroList.map((h) => (
+            <button
+              class="hotspot"
+              type="button"
+              data-hero={h.id}
+              data-story={h.id === 'poster' ? undefined : h.story}
+              data-goto={h.id === 'poster' ? 'finale' : undefined}
+              data-label={h.label}
+              style={`--glow:${h.glow}`}
+              aria-label={h.id === 'poster' ? `${h.label}: based in Toronto` : `${h.label}: ${storyTitle(h.story)}`}
+              tabindex="-1"
+            >
+              <span class="hotspot-ring" aria-hidden="true" />
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="cover-line" id="cover-line" data-qa-text>{cover.line}</p>
+
+      <section class="intro" data-beat="intro" aria-labelledby="intro-h">
+        <h2 id="intro-h">{intro.headline}</h2>
+        <p>{intro.summary}</p>
+      </section>
+
+      {
+        beats.map((b) => (
+          <article
+            class="card"
+            data-beat={b.id}
+            data-side={b.side}
+            style={`--glow:${glowOf(b.lights[0])}`}
+            aria-labelledby={`card-${b.id}-h`}
+          >
+            <h2 id={`card-${b.id}-h`}>{b.headline}</h2>
+            {b.meta && (
+              <p class="card-meta">
+                <span>{b.meta[0]}</span>
+                {b.meta[1] && <span class="mono">{b.meta[1]}</span>}
+              </p>
+            )}
+            <p class="card-summary">{b.summary}</p>
+            {b.story && (
+              <button class="btn btn-card" type="button" data-story={b.story} data-hero={b.lights[0]}>
+                {b.story === 'curious' ? 'See the projects' : 'Read the full story'}
+              </button>
+            )}
+          </article>
+        ))
+      }
+
+      <section
+        class="card card-finale"
+        data-beat="finale"
+        data-side="left"
+        style={`--glow:${glowOf('poster')}`}
+        aria-labelledby="finale-h"
+      >
+        <h2 id="finale-h">{finale.headline}</h2>
+        <p class="card-summary">{finale.summary}</p>
+        <div class="card-actions">
+          <a class="btn btn-solid" href={profile.social.linkedin} target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="btn btn-ghost" href={profile.social.x} target="_blank" rel="noopener">Find me on X</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="track" id="track" aria-hidden="true"></div>
+  </main>
+
+  <dialog id="story-dialog" class="sheet" aria-labelledby="story-title">
+    <form method="dialog" class="sheet-close-form">
+      <button class="sheet-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg>
+      </button>
+    </form>
+    <div class="sheet-content" id="story-content"></div>
+  </dialog>
+
+  <dialog id="experience-dialog" class="sheet" aria-labelledby="experience-title">
+    <form method="dialog" class="sheet-close-form">
+      <button class="sheet-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg>
+      </button>
+    </form>
+    <div class="sheet-content">
+      <h2 id="experience-title">Experience</h2>
+      <ul class="timeline">
+        {
+          experience.map(({ story, beat }) => {
+            const s = stories[story];
+            const title = Array.isArray(s) ? 'Side projects' : s.title;
+            const when = Array.isArray(s) ? `${s.length} on the bench` : s.kicker;
+            return (
+              <li>
+                <div>
+                  <h3>{title}</h3>
+                  {when && <p class="mono">{when}</p>}
+                </div>
+                <button class="btn btn-ghost btn-small" type="button" data-goto={beat}>
+                  Show me
+                </button>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </dialog>
+
+  <dialog id="contact-dialog" class="sheet" aria-labelledby="contact-title">
+    <form method="dialog" class="sheet-close-form">
+      <button class="sheet-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg>
+      </button>
+    </form>
+    <div class="sheet-content">
+      <h2 id="contact-title">Say hello</h2>
+      <p>The fastest way to reach me is a message on LinkedIn. I'm also on X.</p>
+      <div class="card-actions">
+        <a class="btn btn-solid" href={profile.social.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href={profile.social.x} target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import '../scripts/workshop';
+</script>

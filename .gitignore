@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+work/
+qa-captures/
+models/
+.env
+.env.*
+.claude/settings.local.json

@@ -1,0 +1,84 @@
+{
+  "canvas": [
+    1344,
+    756
+  ],
+  "plates": {
+    "scene": "/assets/layers/scene.webp",
+    "near": "/assets/layers/near.webp"
+  },
+  "heroes": {
+    "games": {
+      "box": [
+        0.03051,
+        0.41402,
+        0.11384,
+        0.57143
+      ],
+      "src": "/assets/heroes/games.webp"
+    },
+    "drone": {
+      "box": [
+        0.16815,
+        0.19709,
+        0.29762,
+        0.2619
+      ],
+      "src": "/assets/heroes/drone.webp"
+    },
+    "solar": {
+      "box": [
+        0.19717,
+        0.31349,
+        0.27902,
+        0.40741
+      ],
+      "src": "/assets/heroes/solar.webp"
+    },
+    "microscope": {
+      "box": [
+        0.19792,
+        0.42196,
+        0.2686,
+        0.63492
+      ],
+      "src": "/assets/heroes/microscope.webp"
+    },
+    "arm": {
+      "box": [
+        0.2872,
+        0.44444,
+        0.40179,
+        0.67593
+      ],
+      "src": "/assets/heroes/arm.webp"
+    },
+    "cap": {
+      "box": [
+        0.89583,
+        0.57407,
+        0.95833,
+        0.87566
+      ],
+      "src": "/assets/heroes/cap.webp"
+    },
+    "poster": {
+      "box": [
+        0.88542,
+        0.11111,
+        0.97619,
+        0.58069
+      ],
+      "src": "/assets/heroes/poster.webp",
+      "inPlate": true
+    }
+  },
+  "person": {
+    "box": [
+      0.4003,
+      0.27381,
+      0.6064,
+      1
+    ]
+  }
+}
