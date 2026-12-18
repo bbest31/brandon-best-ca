@@ -41,7 +41,7 @@ export const stories = {
   },
   work1: {
     kicker: 'Aug 2020 - Apr 2022',
-    title: 'AirMatrix - Software Engineer & Product Manager',
+    title: 'AirMatrix - SWE & Product Manager',
     body: ['Product team leader for developing a web application for drone service providers to plan operations.',
       'Led customer research interviews, usability testing analysis, behaviour tracking & optimization. Directly accountable for product KPIs and business outcomes related to the product',
       'Crafted workflow of features from ideation to design, and finally to engineering to ensure a cohesive collaborative process. Provided professional mentorship for each member of my team via bi-weekly 1-on-1s in order to ensure personal and professional growth of each individual. Led an agile engineering team of 5 and mentored 10+ student interns. Designed, prototyped and developed full stack application for drone traffic management.',

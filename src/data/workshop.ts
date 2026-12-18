@@ -146,7 +146,7 @@ export const beats: Beat[] = [
     side: 'right',
     story: 'work1',
     headline: 'Shipping drone software at a pre-seed startup',
-    meta: ['AirMatrix, Software Engineer & Product Manager', 'Aug 2020 to Apr 2022'],
+    meta: ['AirMatrix, SWE & Product Manager', 'Aug 2020 to Apr 2022'],
     summary:
       'Part of an early team building traffice management software for drone operators.',
   },
